@@ -19,10 +19,11 @@ if (!function_exists('hook_invoke_all')) {
  * @param array $meta
  */
 function leave_approval_state_changed($approvalId, $fromState, $toState, $meta = array()) {
-    hook_invoke_all('LEAVEAPPROVAL_STATE_CHANGED', array(
+    $data = array(
         'approval_id' => $approvalId,
         'from_state' => $fromState,
         'to_state' => $toState,
         'meta' => $meta,
-    ));
+    );
+    hook_invoke_all('LEAVEAPPROVAL_STATE_CHANGED', $data);
 }
